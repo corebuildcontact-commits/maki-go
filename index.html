@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maki Go — Sushi Dark Kitchen. Livraison à domicile La Destrousse, Bouilladisse, Peypin, Fuveau, Gréasque et environs. Commandez au 09.77.68.81.42">
+  <title>Maki Go 🐼 Sushi Dark Kitchen · Livraison à domicile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ==========================================
+       VARIABLES & RESET
+    ========================================== */
+    :root {
+      --red:      #CC0000;
+      --dark-red: #8B0000;
+      --black:    #1A0000;
+      --white:    #FFFFFF;
+      --gold:     #F5C518;
+      --f-display: 'Bangers', cursive;
+      --f-body:    'Nunito', sans-serif;
+      --glow-red:  0 0 30px rgba(204,0,0,.55), 0 0 60px rgba(204,0,0,.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      min-font-size: 16px;
+    }
+    /* grain overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .028;
+      pointer-events: none;
+      z-index: 9000;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; font: inherit; cursor: pointer; }
+
+    /* ==========================================
+       NAVBAR
+    ========================================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 800;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2rem;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(26,0,0,.96);
+      backdrop-filter: blur(12px);
+      padding: .7rem 2rem;
+      box-shadow: 0 2px 24px rgba(204,0,0,.28);
+    }
+    .nav-logo {
+      font-family: var(--f-display);
+      font-size: 2rem; letter-spacing: 3px;
+      color: var(--white);
+    }
+    .nav-logo em { font-style: normal; color: var(--red); }
+    .nav-links {
+      display: flex; gap: 1.8rem; list-style: none;
+    }
+    .nav-links a {
+      font-weight: 700; font-size: .82rem;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: rgba(255,255,255,.8);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white);
+      padding: .55rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 900; font-size: .82rem;
+      transition: all .2s;
+    }
+    .nav-cta:hover { background: #e00; box-shadow: var(--glow-red); }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* ==========================================
+       MOBILE STICKY CTA
+    ========================================== */
+    #mobile-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      z-index: 810;
+      background: var(--red);
+      color: var(--white);
+      align-items: center; justify-content: center;
+      gap: .6rem;
+      padding: 1rem 1.5rem;
+      font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 -4px 24px rgba(204,0,0,.55);
+      min-height: 60px;
+    }
+    @media (max-width: 768px) { #mobile-cta { display: flex; } body { padding-bottom: 60px; } }
+
+    /* ==========================================
+       SHARED SECTION STYLES
+    ========================================== */
+    .section-label {
+      font-family: var(--f-display);
+      font-size: .9rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--red); margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: var(--f-display);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      letter-spacing: 3px; line-height: 1;
+      color: var(--white);
+    }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .text-red  { color: var(--red); }
+    .text-gold { color: var(--gold); }
+
+    /* ==========================================
+       SECTION 1 — HERO
+    ========================================== */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 55%, #5c0000 0%, #2e0000 40%, #1a0000 70%, #0d0000 100%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle 350px at 50% 45%, rgba(204,0,0,.18) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 3;
+      max-width: 960px; padding: 6rem 2rem 4rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: .5rem 1.3rem; border-radius: 50px;
+      font-size: .85rem; font-weight: 700;
+      margin-bottom: 1.8rem; opacity: 0;
+    }
+    .badge-dot {
+      width: 10px; height: 10px;
+      background: #22c55e; border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.5); opacity: .65; }
+    }
+    .hero-title {
+      font-family: var(--f-display);
+      font-size: clamp(5.5rem, 22vw, 15rem);
+      line-height: .88; letter-spacing: 10px;
+      color: var(--white);
+      text-shadow: 0 0 60px rgba(204,0,0,.9), 0 0 120px rgba(204,0,0,.4);
+      margin-bottom: .4rem;
+    }
+    .hero-title .char { display: inline-block; }
+    .hero-tagline {
+      font-family: var(--f-display);
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      letter-spacing: 4px; color: var(--gold);
+      margin-bottom: .7rem; opacity: 0;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      color: rgba(255,255,255,.8);
+      letter-spacing: .5px;
+      margin-bottom: 3rem; opacity: 0;
+      max-width: 600px; line-height: 1.5;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      justify-content: center; opacity: 0;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--red); color: var(--white);
+      padding: 1rem 2.2rem; border-radius: 50px;
+      font-weight: 900; font-size: 1rem;
+      border: 2px solid var(--red);
+      transition: all .25s ease;
+    }
+    .btn-primary:hover { background: #e00; box-shadow: var(--glow-red); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--white);
+      padding: 1rem 2.2rem; border-radius: 50px;
+      font-weight: 900; font-size: 1rem;
+      border: 2px solid rgba(255,255,255,.45);
+      transition: all .25s ease;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); transform: translateY(-2px); }
+    /* Panda hero */
+    .hero-panda {
+      position: absolute; right: 4%; bottom: 0;
+      width: clamp(160px, 22vw, 360px);
+      z-index: 2; opacity: 0;
+    }
+    @media (max-width: 900px) { .hero-panda { display: none; } }
+    /* Scroll indicator */
+    #scroll-ind {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      z-index: 3; opacity: 0;
+    }
+    #scroll-ind span { font-size: .65rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.4); }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 2px solid rgba(255,255,255,.25);
+      border-radius: 11px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-wheel {
+      width: 3px; height: 7px; background: var(--red); border-radius: 2px;
+      animation: wheel 1.8s ease infinite;
+    }
+    @keyframes wheel {
+      0%   { transform: translateY(0);   opacity: 1; }
+      100% { transform: translateY(12px); opacity: 0; }
+    }
+
+    /* ==========================================
+       SECTION 2 — LIVRAISON
+    ========================================== */
+    #livraison {
+      background: linear-gradient(150deg, var(--dark-red) 0%, #6a0000 50%, var(--dark-red) 100%);
+      padding: 5.5rem 2rem;
+    }
+    .livraison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto 3.5rem;
+    }
+    .lv-card {
+      background: rgba(0,0,0,.32);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px; padding: 2rem;
+      backdrop-filter: blur(8px);
+      opacity: 0; transform: translateY(30px);
+    }
+    .lv-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .lv-card h3 {
+      font-family: var(--f-display);
+      font-size: 1.5rem; letter-spacing: 2px;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .lv-card p { font-size: 1rem; line-height: 1.85; color: rgba(255,255,255,.88); }
+    .communes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+    .commune-item {
+      display: flex; align-items: center; gap: .35rem;
+      font-size: .9rem; font-weight: 700; color: rgba(255,255,255,.9);
+    }
+    .commune-item::before { content: '📍'; font-size: .75rem; }
+    /* Counters */
+    .counters {
+      display: flex; justify-content: center;
+      gap: 3rem; flex-wrap: wrap; max-width: 900px; margin: 0 auto;
+    }
+    .counter-item { text-align: center; opacity: 0; transform: translateY(20px); }
+    .counter-num {
+      font-family: var(--f-display);
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      letter-spacing: 3px; line-height: 1;
+      color: var(--white);
+    }
+    .counter-lbl {
+      font-size: .8rem; text-transform: uppercase;
+      letter-spacing: 2.5px; color: rgba(255,255,255,.55);
+      margin-top: .3rem;
+    }
+
+    /* ==========================================
+       SECTION 3 — LA CARTE
+    ========================================== */
+    #carte {
+      background: var(--black);
+      padding: 5.5rem 2rem;
+    }
+    .carte-wrap { max-width: 1320px; margin: 0 auto; }
+    .tabs-scroll {
+      overflow-x: auto; padding-bottom: 1rem; margin-bottom: 2.5rem;
+      scrollbar-width: thin; scrollbar-color: var(--red) transparent;
+    }
+    .tabs-scroll::-webkit-scrollbar { height: 3px; }
+    .tabs-scroll::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+    .tabs {
+      display: flex; gap: .5rem;
+      min-width: max-content; padding: .25rem;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.65);
+      padding: .6rem 1.25rem; border-radius: 50px;
+      font-weight: 700; font-size: .82rem;
+      white-space: nowrap;
+      transition: all .22s ease;
+      min-height: 44px;
+    }
+    .tab-btn:hover { background: rgba(204,0,0,.2); border-color: var(--red); color: var(--white); }
+    .tab-btn.active {
+      background: var(--red); border-color: var(--red);
+      color: var(--white); box-shadow: 0 0 18px rgba(204,0,0,.45);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 1rem;
+    }
+    .menu-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 13px; padding: 1.15rem 1.35rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      transition: all .25s ease; min-height: 44px;
+    }
+    .menu-card:hover {
+      background: rgba(204,0,0,.09);
+      border-color: rgba(204,0,0,.38);
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 8px 28px rgba(204,0,0,.18);
+    }
+    .menu-card.sig {
+      background: linear-gradient(135deg, rgba(204,0,0,.13), rgba(139,0,0,.07));
+      border-color: rgba(204,0,0,.28);
+    }
+    .mc-left { flex: 1; min-width: 0; }
+    .mc-id {
+      font-size: .68rem; color: var(--red);
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .mc-name {
+      font-weight: 700; font-size: 1rem;
+      color: var(--white); margin: .18rem 0 .22rem;
+      line-height: 1.3;
+    }
+    .mc-desc { font-size: .8rem; color: rgba(255,255,255,.48); line-height: 1.45; }
+    .mc-badges { display: flex; gap: .28rem; margin-top: .4rem; flex-wrap: wrap; }
+    .mc-badge {
+      font-size: .62rem; font-weight: 700;
+      padding: .1rem .48rem; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .mc-badge.gold { background: rgba(245,197,24,.13); border: 1px solid rgba(245,197,24,.35); color: var(--gold); }
+    .mc-badge.spicy { background: rgba(204,0,0,.13); border: 1px solid rgba(204,0,0,.35); color: #ff7070; }
+    .mc-badge.new { background: rgba(34,197,94,.13); border: 1px solid rgba(34,197,94,.35); color: #4ade80; }
+    .mc-right { text-align: right; margin-left: 1rem; flex-shrink: 0; }
+    .mc-price {
+      font-family: var(--f-display);
+      font-size: 1.45rem; letter-spacing: 1px;
+      color: var(--gold); white-space: nowrap;
+    }
+    .mc-price2 {
+      font-size: .72rem; color: rgba(245,197,24,.55);
+      display: block; margin-top: .08rem;
+    }
+    .health-mention {
+      text-align: center; margin-top: 2.8rem;
+      font-size: .72rem; color: rgba(255,255,255,.28);
+      font-style: italic;
+    }
+
+    /* ==========================================
+       SECTION 4 — LES BOX
+    ========================================== */
+    #box-section {
+      background: linear-gradient(to bottom, #3c0000, var(--black));
+      padding: 5.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    #box-section::before {
+      content: '';
+      position: absolute; top: -30%; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(204,0,0,.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.5rem; max-width: 1320px; margin: 0 auto;
+    }
+    .box-card {
+      background: rgba(0,0,0,.48);
+      border: 2px solid rgba(204,0,0,.2);
+      border-radius: 22px; padding: 2rem 1.5rem;
+      text-align: center; position: relative;
+      overflow: hidden;
+      transition: all .3s ease;
+      opacity: 0; transform: translateY(30px);
+    }
+    .box-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(204,0,0,.06) 0%, transparent 60%);
+    }
+    .box-card:hover {
+      border-color: var(--red);
+      box-shadow: 0 0 40px rgba(204,0,0,.28), 0 20px 50px rgba(0,0,0,.5);
+      transform: translateY(-8px) scale(1.02);
+    }
+    .box-card.bs {
+      border-color: rgba(245,197,24,.55);
+      background: linear-gradient(135deg, rgba(0,0,0,.7), rgba(139,0,0,.28));
+    }
+    .box-card.bs:hover { border-color: var(--gold); box-shadow: 0 0 40px rgba(245,197,24,.28), 0 20px 50px rgba(0,0,0,.5); }
+    .bs-badge {
+      position: absolute; top: 0; right: 18px;
+      background: var(--gold); color: var(--black);
+      padding: .28rem .75rem;
+      font-weight: 900; font-size: .65rem;
+      text-transform: uppercase; letter-spacing: 1px;
+      border-radius: 0 0 9px 9px;
+    }
+    .box-icon { font-size: 2.8rem; margin-bottom: .9rem; }
+    .box-name {
+      font-family: var(--f-display);
+      font-size: 1.6rem; letter-spacing: 2px;
+      color: var(--white); margin-bottom: .3rem;
+    }
+    .box-pcs {
+      font-size: .8rem; color: rgba(255,255,255,.45);
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: .9rem;
+    }
+    .box-contents {
+      font-size: .8rem; color: rgba(255,255,255,.62);
+      line-height: 1.65; margin-bottom: 1.2rem;
+    }
+    .box-price {
+      font-family: var(--f-display);
+      font-size: 2.3rem; letter-spacing: 2px; color: var(--gold);
+    }
+    .box-card.bs .box-price { text-shadow: 0 0 20px rgba(245,197,24,.5); }
+
+    /* ==========================================
+       SECTION 5 — COMMANDER
+    ========================================== */
+    #commander {
+      background: var(--black);
+      padding: 6rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    #commander::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(139,0,0,.42) 0%, transparent 70%);
+    }
+    .cmd-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+    .cmd-label { font-family: var(--f-display); font-size: .9rem; letter-spacing: 5px; text-transform: uppercase; color: var(--red); margin-bottom: .8rem; opacity: 0; }
+    .cmd-title { font-family: var(--f-display); font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: 3px; color: var(--white); margin-bottom: .5rem; opacity: 0; }
+    .cmd-sub { font-size: 1rem; color: rgba(255,255,255,.55); margin-bottom: 2.8rem; opacity: 0; }
+    .phone-link {
+      font-family: var(--f-display);
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      letter-spacing: 4px; color: var(--white);
+      display: block; margin-bottom: 2rem;
+      transition: all .3s;
+      opacity: 0; cursor: pointer;
+    }
+    .phone-link:hover { color: var(--gold); text-shadow: 0 0 40px rgba(245,197,24,.45); transform: scale(1.05); }
+    .cmd-cta-wrap { margin-bottom: 3rem; opacity: 0; }
+    .btn-call {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--red); color: var(--white);
+      padding: 1.15rem 3rem; border-radius: 50px;
+      font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 0 28px rgba(204,0,0,.4);
+      transition: all .25s;
+    }
+    .btn-call:hover { background: #e00; box-shadow: 0 0 50px rgba(204,0,0,.65); transform: translateY(-3px); }
+    .social-links {
+      display: flex; justify-content: center;
+      gap: 1rem; flex-wrap: wrap; opacity: 0;
+    }
+    .social-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: .75rem 1.5rem; border-radius: 50px;
+      font-weight: 700; font-size: .88rem;
+      transition: all .25s;
+    }
+    .social-link:hover { background: rgba(204,0,0,.2); border-color: var(--red); box-shadow: 0 0 18px rgba(204,0,0,.25); transform: translateY(-2px); }
+
+    /* ==========================================
+       SECTION 6 — ZONE DE LIVRAISON
+    ========================================== */
+    #zone {
+      background: #0d0000;
+      padding: 5.5rem 2rem;
+    }
+    .zone-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; max-width: 1100px; margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .zone-layout { grid-template-columns: 1fr; } }
+    .commune-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .comm-card {
+      background: rgba(204,0,0,.08);
+      border: 1px solid rgba(204,0,0,.2);
+      border-radius: 13px; padding: 1rem;
+      display: flex; align-items: center; gap: .65rem;
+      transition: all .25s;
+      opacity: 0; transform: scale(.95);
+    }
+    .comm-card:hover { background: rgba(204,0,0,.16); border-color: var(--red); box-shadow: 0 0 15px rgba(204,0,0,.18); }
+    .comm-pin {
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: var(--red); border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .comm-pin::after {
+      content: '';
+      width: 11px; height: 11px;
+      background: white; border-radius: 50%;
+      transform: rotate(45deg);
+    }
+    .comm-name { font-weight: 700; font-size: .9rem; }
+    .map-wrap {
+      border-radius: 18px; overflow: hidden;
+      border: 2px solid rgba(204,0,0,.3);
+      box-shadow: 0 0 40px rgba(204,0,0,.18);
+      height: 420px;
+    }
+    .map-wrap iframe {
+      width: 100%; height: 100%; border: none;
+      filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9);
+    }
+    .zone-note {
+      display: block; text-align: center;
+      margin-top: 2rem;
+      font-size: .95rem; font-weight: 700;
+    }
+    .zone-note span { color: var(--red); }
+
+    /* ==========================================
+       SECTION 7 — AVIS CLIENTS
+    ========================================== */
+    #avis {
+      background: linear-gradient(to bottom, #0d0000, var(--black));
+      padding: 5.5rem 2rem;
+    }
+    .avis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .avis-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(204,0,0,.18);
+      border-radius: 18px; padding: 1.8rem;
+      opacity: 0; transform: translateY(22px);
+      transition: border-color .3s;
+    }
+    .avis-card:hover { border-color: rgba(204,0,0,.45); }
+    .avis-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+    .avis-avatar {
+      width: 44px; height: 44px;
+      background: var(--red); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .avis-meta { flex: 1; }
+    .avis-name { font-weight: 700; font-size: .95rem; }
+    .avis-date { font-size: .72rem; color: rgba(255,255,255,.38); }
+    .avis-stars { display: flex; gap: 3px; margin-bottom: .7rem; }
+    .star { font-size: 1.15rem; opacity: 0; transform: scale(0); transition: all .25s ease; }
+    .star.on { opacity: 1; transform: scale(1); }
+    .avis-text { font-size: .9rem; line-height: 1.65; color: rgba(255,255,255,.78); }
+    .avis-source {
+      text-align: center; margin-top: 2.5rem;
+      font-size: .8rem; color: rgba(255,255,255,.32);
+    }
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+    footer {
+      background: #000;
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+    }
+    .ft-logo {
+      font-family: var(--f-display);
+      font-size: 3rem; letter-spacing: 5px;
+      color: var(--white); margin-bottom: .4rem;
+    }
+    .ft-logo em { font-style: normal; color: var(--red); }
+    .ft-tagline { font-size: .88rem; color: rgba(255,255,255,.35); margin-bottom: 2rem; }
+    .ft-info {
+      display: flex; justify-content: center;
+      gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .ft-info-block { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+    .ft-lbl { font-size: .7rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,.35); }
+    .ft-val { font-weight: 700; font-size: .95rem; }
+    .ft-socials { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .ft-social {
+      font-size: .82rem; font-weight: 700;
+      color: rgba(255,255,255,.45);
+      transition: color .2s;
+    }
+    .ft-social:hover { color: var(--red); }
+    .ft-divider { border-top: 1px solid rgba(255,255,255,.06); padding-top: 1.5rem; }
+    .ft-legal { font-size: .72rem; color: rgba(255,255,255,.22); margin-bottom: .4rem; }
+    .ft-tiny { font-size: .58rem; color: rgba(255,255,255,.12); text-transform: uppercase; letter-spacing: 2px; }
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+    @media (max-width: 768px) {
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .livraison-grid { grid-template-columns: 1fr; }
+      .counters { gap: 1.5rem; }
+      .box-grid { grid-template-columns: 1fr 1fr; }
+      .commune-cards { grid-template-columns: 1fr; }
+      .ft-info { gap: 1.5rem; }
+    }
+    @media (max-width: 480px) { .box-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 1200px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">MAKI <em>GO</em></a>
+  <ul class="nav-links">
+    <li><a href="#livraison">Livraison</a></li>
+    <li><a href="#carte">La Carte</a></li>
+    <li><a href="#box-section">Les Box</a></li>
+    <li><a href="#commander">Commander</a></li>
+    <li><a href="#zone">Zone</a></li>
+  </ul>
+  <a href="tel:0977688142" class="nav-cta">📞 Commander</a>
+</nav>
+
+<!-- MOBILE STICKY CTA -->
+<a href="tel:0977688142" id="mobile-cta">
+  📞 <strong>09.77.68.81.42</strong> · Appeler maintenant
+</a>
+
+<!-- ======================== -->
+<!-- SECTION 1 — HERO         -->
+<!-- ======================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Panda SVG mascot -->
+  <div class="hero-panda" id="heroPanda">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" fill="none">
+      <ellipse cx="160" cy="385" rx="95" ry="13" fill="rgba(0,0,0,.35)"/>
+      <!-- Body -->
+      <ellipse cx="160" cy="272" rx="88" ry="93" fill="#f4f4f4"/>
+      <ellipse cx="84"  cy="278" rx="34" ry="44" fill="#1a1a1a"/>
+      <ellipse cx="236" cy="278" rx="34" ry="44" fill="#1a1a1a"/>
+      <ellipse cx="160" cy="282" rx="54" ry="70" fill="#fff"/>
+      <!-- Legs -->
+      <ellipse cx="122" cy="352" rx="30" ry="20" fill="#1a1a1a"/>
+      <ellipse cx="198" cy="352" rx="30" ry="20" fill="#1a1a1a"/>
+      <!-- Left arm + chopsticks -->
+      <ellipse cx="76" cy="246" rx="29" ry="17" fill="#1a1a1a" transform="rotate(-25 76 246)"/>
+      <rect x="42" y="204" width="4.5" height="72" rx="2.2" fill="#8B5E3C" transform="rotate(-18 42 204)"/>
+      <rect x="58" y="200" width="4.5" height="72" rx="2.2" fill="#8B5E3C" transform="rotate(-4 58 200)"/>
+      <!-- Sushi between chopsticks -->
+      <rect x="12" y="252" width="48" height="30" rx="8" fill="white"/>
+      <rect x="12" y="263" width="48" height="8" fill="#1a1a1a"/>
+      <rect x="14" y="246" width="44" height="14" rx="5" fill="#FF6B47"/>
+      <circle cx="28" cy="256" r="2" fill="white" opacity=".6"/>
+      <circle cx="36" cy="258" r="2" fill="white" opacity=".6"/>
+      <circle cx="44" cy="256" r="2" fill="white" opacity=".6"/>
+      <!-- Right arm -->
+      <ellipse cx="244" cy="246" rx="29" ry="17" fill="#1a1a1a" transform="rotate(25 244 246)"/>
+      <!-- Ears -->
+      <circle cx="93"  cy="90" r="31" fill="#1a1a1a"/>
+      <circle cx="93"  cy="90" r="19" fill="#303030"/>
+      <circle cx="227" cy="90" r="31" fill="#1a1a1a"/>
+      <circle cx="227" cy="90" r="19" fill="#303030"/>
+      <!-- Head -->
+      <circle cx="160" cy="170" r="92" fill="#f4f4f4"/>
+      <!-- Eye patches -->
+      <ellipse cx="122" cy="160" rx="28" ry="26" fill="#1a1a1a" transform="rotate(-12 122 160)"/>
+      <ellipse cx="198" cy="160" rx="28" ry="26" fill="#1a1a1a" transform="rotate(12 198 160)"/>
+      <!-- Eyes -->
+      <circle cx="122" cy="160" r="15" fill="white"/>
+      <circle cx="198" cy="160" r="15" fill="white"/>
+      <circle cx="126" cy="163" r="9.5" fill="#111"/>
+      <circle cx="202" cy="163" r="9.5" fill="#111"/>
+      <circle cx="130" cy="159" r="3.5" fill="white"/>
+      <circle cx="206" cy="159" r="3.5" fill="white"/>
+      <!-- Nose -->
+      <ellipse cx="160" cy="183" rx="11" ry="8" fill="#1a1a1a"/>
+      <!-- Smile -->
+      <path d="M142 197 Q160 215 178 197" stroke="#1a1a1a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Blush -->
+      <circle cx="102" cy="178" r="15" fill="#FF9999" opacity=".38"/>
+      <circle cx="218" cy="178" r="15" fill="#FF9999" opacity=".38"/>
+      <!-- Red headband -->
+      <path d="M76 128 Q160 82 244 128" stroke="#CC0000" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <text x="160" y="122" font-family="Bangers,cursive" font-size="14" fill="white" text-anchor="middle" letter-spacing="2">MAKI GO</text>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge" id="heroBadge">
+      <span class="badge-dot"></span>
+      Ouvert · 18h–23h · 7j/7
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">MAKI GO</h1>
+
+    <p class="hero-tagline" id="heroTagline">🐼 Dark Kitchen Sushi · Livraison à domicile 🍣</p>
+
+    <p class="hero-sub" id="heroSub">
+      L'excellence du sushi, sans bouger de votre canapé
+    </p>
+
+    <div class="hero-ctas" id="heroCtas">
+      <a href="tel:0977688142" class="btn-primary">📞 Commander par téléphone</a>
+      <a href="#carte" class="btn-outline">🍣 Voir la carte</a>
+    </div>
+  </div>
+
+  <div id="scroll-ind">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ======================== -->
+<!-- SECTION 2 — LIVRAISON    -->
+<!-- ======================== -->
+<section id="livraison">
+  <div class="section-header">
+    <div class="section-label">🛵 On vient chez vous</div>
+    <h2 class="section-title">LIVRAISON &amp; <span class="text-gold">INFOS</span></h2>
+  </div>
+
+  <div class="livraison-grid">
+    <div class="lv-card">
+      <div class="lv-icon">📍</div>
+      <h3>Zone de livraison</h3>
+      <div class="communes-grid">
+        <div class="commune-item">La Destrousse</div>
+        <div class="commune-item">La Bouilladisse</div>
+        <div class="commune-item">Peypin</div>
+        <div class="commune-item">Gréasque</div>
+        <div class="commune-item">Fuveau</div>
+        <div class="commune-item">Cadolive</div>
+        <div class="commune-item">St Savournin</div>
+        <div class="commune-item">Belcodène</div>
+      </div>
+    </div>
+
+    <div class="lv-card">
+      <div class="lv-icon">🕐</div>
+      <h3>Nos horaires</h3>
+      <p>
+        <strong>Lundi au Dimanche</strong><br>
+        18h00 — 23h00<br>
+        <br>
+        <span style="color:rgba(255,255,255,.55);font-size:.88rem">Dernière commande à 22h30</span>
+      </p>
+    </div>
+
+    <div class="lv-card">
+      <div class="lv-icon">🛵</div>
+      <h3>Livraison</h3>
+      <p>
+        <strong style="color:var(--gold)">Gratuite</strong> dès <strong>15€</strong> de commande<br><br>
+        Délai estimé : <strong>30 à 45 min</strong><br><br>
+        <span style="color:rgba(255,255,255,.55);font-size:.88rem">Paiement en ligne &amp; à la livraison</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="counters">
+    <div class="counter-item"><div class="counter-num">8</div><div class="counter-lbl">Communes livrées</div></div>
+    <div class="counter-item"><div class="counter-num">7j/7</div><div class="counter-lbl">Ouvert tous les jours</div></div>
+    <div class="counter-item"><div class="counter-num">15€</div><div class="counter-lbl">Livraison gratuite</div></div>
+    <div class="counter-item"><div class="counter-num">30'</div><div class="counter-lbl">Délai moyen</div></div>
+  </div>
+</section>
+
+<!-- ======================== -->
+<!-- SECTION 3 — LA CARTE     -->
+<!-- ======================== -->
+<section id="carte">
+  <div class="section-header">
+    <div class="section-label">🍣 Tout notre menu</div>
+    <h2 class="section-title">LA <span class="text-red">CARTE</span></h2>
+  </div>
+
+  <div class="carte-wrap">
+    <div class="tabs-scroll">
+      <div class="tabs" id="menuTabs">
+        <button class="tab-btn active" data-tab="nigiri">Nigiri</button>
+        <button class="tab-btn" data-tab="sashimi">Sashimi</button>
+        <button class="tab-btn" data-tab="tataki">Tataki</button>
+        <button class="tab-btn" data-tab="maki">Maki</button>
+        <button class="tab-btn" data-tab="california">California</button>
+        <button class="tab-btn" data-tab="whiterolls">Whiterolls</button>
+        <button class="tab-btn" data-tab="springrolls">Springrolls</button>
+        <button class="tab-btn" data-tab="crispy">Crispy</button>
+        <button class="tab-btn" data-tab="dragonsrolls">Dragonsrolls</button>
+        <button class="tab-btn" data-tab="signatures">⭐ Signatures</button>
+        <button class="tab-btn" data-tab="chirachi">Chirachi</button>
+        <button class="tab-btn" data-tab="pokebowl">Pokébowl</button>
+        <button class="tab-btn" data-tab="donburry">Donburry</button>
+        <button class="tab-btn" data-tab="lesbox">Les Box</button>
+        <button class="tab-btn" data-tab="dessert">Dessert</button>
+        <button class="tab-btn" data-tab="boisson">Boisson</button>
+        <button class="tab-btn" data-tab="entree">Entrée</button>
+        <button class="tab-btn" data-tab="friture">Friture</button>
+      </div>
+    </div>
+
+    <div id="menu-panels"></div>
+
+    <p class="health-mention">Pour votre santé, pratiquez une activité physique régulière — www.mangerbouger.fr</p>
+  </div>
+</section>
+
+<!-- ======================== -->
+<!-- SECTION 4 — LES BOX      -->
+<!-- ======================== -->
+<section id="box-section">
+  <div class="section-header">
+    <div class="section-label">📦 Pour partager</div>
+    <h2 class="section-title">LES <span class="text-gold">BOX</span></h2>
+  </div>
+
+  <div class="box-grid" id="boxGrid"></div>
+</section>
+
+<!-- ======================== -->
+<!-- SECTION 5 — COMMANDER    -->
+<!-- ======================== -->
+<section id="commander">
+  <div class="cmd-inner">
+    <div class="cmd-label">🐼 Envie de sushis ?</div>
+    <h2 class="cmd-title">COMMANDEZ<br>MAINTENANT</h2>
+    <p class="cmd-sub">Un appel suffit · livraison en 30–45 min · 7j/7 de 18h à 23h</p>
+
+    <a href="tel:0977688142" class="phone-link" id="phoneDisplay">&nbsp;</a>
+
+    <div class="cmd-cta-wrap">
+      <a href="tel:0977688142" class="btn-call">📞 Appeler pour commander</a>
+    </div>
+
+    <div class="social-links">
+      <a href="#" class="social-link">🚗 Uber Eats</a>
+      <a href="#" class="social-link">📸 Instagram</a>
+      <a href="#" class="social-link">👥 Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- SECTION 6 — ZONE DE LIVRAISON -->
+<!-- ============================= -->
+<section id="zone">
+  <div class="section-header">
+    <div class="section-label">📍 On livre chez vous</div>
+    <h2 class="section-title">ZONE DE <span class="text-red">LIVRAISON</span></h2>
+  </div>
+
+  <div class="zone-layout">
+    <div>
+      <div class="commune-cards">
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">La Destrousse</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">La Bouilladisse</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">Peypin</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">Gréasque</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">Fuveau</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">Cadolive</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">St Savournin</span></div>
+        <div class="comm-card"><div class="comm-pin"></div><span class="comm-name">Belcodène</span></div>
+      </div>
+      <span class="zone-note" style="margin-top:1.5rem;display:block">
+        🛵 Livraison <span>gratuite</span> à partir de <span>15€</span>
+      </span>
+    </div>
+
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d45000!2d5.5285!3d43.4020!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1714000000000"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Zone de livraison Maki Go">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== -->
+<!-- SECTION 7 — AVIS CLIENTS -->
+<!-- ======================== -->
+<section id="avis">
+  <div class="section-header">
+    <div class="section-label">⭐ Ce qu'ils disent</div>
+    <h2 class="section-title">AVIS <span class="text-gold">CLIENTS</span></h2>
+  </div>
+
+  <div class="avis-grid">
+    <div class="avis-card">
+      <div class="avis-head">
+        <div class="avis-avatar">S</div>
+        <div class="avis-meta">
+          <div class="avis-name">Sophie M.</div>
+          <div class="avis-date">Il y a 3 jours</div>
+        </div>
+      </div>
+      <div class="avis-stars">
+        <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+      </div>
+      <p class="avis-text">Franchement incroyable. Les sushis sont ultra frais, les rolls bien garnis. Livré en 35 min à Peypin, encore chaud pour le riz. Je recommande à 1000% !</p>
+    </div>
+
+    <div class="avis-card">
+      <div class="avis-head">
+        <div class="avis-avatar">T</div>
+        <div class="avis-meta">
+          <div class="avis-name">Thomas R.</div>
+          <div class="avis-date">Il y a 1 semaine</div>
+        </div>
+      </div>
+      <div class="avis-stars">
+        <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+      </div>
+      <p class="avis-text">La Big Panda Box pour l'apéro avec des amis, c'était parfait ! 78 pièces, une variété dingue, tout le monde était conquis. Prix vraiment correct pour la qualité.</p>
+    </div>
+
+    <div class="avis-card">
+      <div class="avis-head">
+        <div class="avis-avatar">L</div>
+        <div class="avis-meta">
+          <div class="avis-name">Laura C.</div>
+          <div class="avis-date">Il y a 2 semaines</div>
+        </div>
+      </div>
+      <div class="avis-stars">
+        <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+      </div>
+      <p class="avis-text">Enfin une vraie dark kitchen sushi dans le secteur ! Les Red Panda Rolls sont une tuerie. Livraison rapide à La Bouilladisse, packaging soigné. On est clients fidèles désormais.</p>
+    </div>
+
+    <div class="avis-card">
+      <div class="avis-head">
+        <div class="avis-avatar">K</div>
+        <div class="avis-meta">
+          <div class="avis-name">Karim B.</div>
+          <div class="avis-date">Il y a 3 semaines</div>
+        </div>
+      </div>
+      <div class="avis-stars">
+        <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+      </div>
+      <p class="avis-text">Top qualité, service impeccable. Le saumon tataki est exceptionnel. Livré à Gréasque en moins de 40 min un vendredi soir. Bravo à toute l'équipe Maki Go 🐼</p>
+    </div>
+  </div>
+
+  <p class="avis-source">Avis collectés sur Google · Maki Go · Note moyenne 5/5</p>
+</section>
+
+<!-- ======================== -->
+<!-- FOOTER                   -->
+<!-- ======================== -->
+<footer>
+  <div class="ft-logo">MAKI <em>GO</em></div>
+  <p class="ft-tagline">L'excellence du sushi, sans bouger de votre canapé 🐼</p>
+
+  <div class="ft-info">
+    <div class="ft-info-block">
+      <span class="ft-lbl">Téléphone</span>
+      <a href="tel:0977688142" class="ft-val">09.77.68.81.42</a>
+    </div>
+    <div class="ft-info-block">
+      <span class="ft-lbl">Horaires</span>
+      <span class="ft-val">18h–23h · 7j/7</span>
+    </div>
+    <div class="ft-info-block">
+      <span class="ft-lbl">Zone</span>
+      <span class="ft-val">Destrousse &amp; environs</span>
+    </div>
+    <div class="ft-info-block">
+      <span class="ft-lbl">Livraison</span>
+      <span class="ft-val" style="color:var(--gold)">Gratuite dès 15€</span>
+    </div>
+  </div>
+
+  <div class="ft-socials">
+    <a href="#" class="ft-social">Uber Eats</a>
+    <a href="#" class="ft-social">Instagram</a>
+    <a href="#" class="ft-social">Facebook</a>
+  </div>
+
+  <div class="ft-divider">
+    <p class="ft-legal">Pour votre santé, pratiquez une activité physique régulière — www.mangerbouger.fr</p>
+    <p class="ft-tiny">Ne pas jeter sur la voie publique · Maki Go © 2025</p>
+  </div>
+</footer>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+<script>
+  /* ─── MENU DATA ─── */
+  const MENU = {
+    nigiri: {
+      label: 'Nigiri',
+      sub: 'x2 pièces · riz vinaigré + garniture',
+      items: [
+        { id:'N1',  name:'Saumon',          desc:'Riz vinaigré · saumon frais',                     price:'3.90€' },
+        { id:'N2',  name:'Saumon Cheese',   desc:'Riz vinaigré · saumon · cream cheese',            price:'4.10€' },
+        { id:'N3',  name:'Saumon Spicy',    desc:'Riz vinaigré · saumon · sauce spicy',             price:'4.00€', badges:['spicy'] },
+        { id:'N4',  name:'Saumon Tataki',   desc:'Riz vinaigré · saumon snacké sauce ponzu',        price:'4.10€' },
+        { id:'N5',  name:'Thon',            desc:'Riz vinaigré · thon rouge frais',                 price:'4.30€' },
+        { id:'N6',  name:'Thon Cheese',     desc:'Riz vinaigré · thon · cream cheese',              price:'4.50€' },
+        { id:'N7',  name:'Thon Spicy',      desc:'Riz vinaigré · thon · sauce spicy',               price:'4.40€', badges:['spicy'] },
+        { id:'N8',  name:'Thon Tataki',     desc:'Riz vinaigré · thon snacké sauce ponzu',          price:'4.50€' },
+        { id:'N9',  name:'Crevette',        desc:'Riz vinaigré · crevette tiger',                   price:'4.10€' },
+        { id:'N10', name:'Crevette Cheese', desc:'Riz vinaigré · crevette · cream cheese',          price:'4.30€' },
+        { id:'N11', name:'Crevette Spicy',  desc:'Riz vinaigré · crevette · sauce spicy maison',    price:'4.20€', badges:['spicy'] },
+      ]
+    },
+    sashimi: {
+      label: 'Sashimi',
+      sub: 'x6 ou x12 pièces · poisson cru tranché',
+      items: [
+        { id:'S1', name:'Saumon',         desc:'Saumon atlantique · huile de sésame · gingembre', price:'7.40€', price2:'x12 : 14.80€' },
+        { id:'S2', name:'Thon',           desc:'Thon rouge · wasabi · soja',                       price:'8.50€', price2:'x12 : 17.00€' },
+        { id:'S3', name:'Duo de poisson', desc:'Saumon + thon · assortiment 6 tranches',           price:'8.30€', price2:'x12 : 16.60€' },
+      ]
+    },
+    tataki: {
+      label: 'Tataki',
+      sub: 'x6 ou x12 pièces · poisson snacké sauce ponzu',
+      items: [
+        { id:'T1', name:'Saumon Tataki',   desc:'Saumon saisi · ponzu · cébette · sésame',         price:'8.10€', price2:'x12 : 16.20€' },
+        { id:'T2', name:'Thon Tataki',     desc:'Thon saisi · ponzu · oignon rouge · sésame',      price:'9.20€', price2:'x12 : 18.40€' },
+        { id:'T3', name:'Duo Tataki',      desc:'Saumon + thon snackés · sauce ponzu maison',      price:'8.90€', price2:'x12 : 17.80€' },
+      ]
+    },
+    maki: {
+      label: 'Maki',
+      sub: 'x6 pièces · rouleau algue nori classique',
+      items: [
+        { id:'M1', name:'Saumon',              desc:'Riz · nori · saumon frais',                          price:'4.80€' },
+        { id:'M2', name:'Saumon Cheese',       desc:'Riz · nori · saumon · cream cheese',                price:'5.10€' },
+        { id:'M3', name:'Saumon Snacké Spicy', desc:'Riz · nori · saumon saisi · sauce spicy',           price:'5.20€', badges:['spicy'] },
+        { id:'M4', name:'Thon',                desc:'Riz · nori · thon rouge frais',                     price:'5.10€' },
+        { id:'M5', name:'Thon Cuit Mayo',      desc:'Riz · nori · thon cuit · mayo japonaise · concombre', price:'4.90€' },
+        { id:'M6', name:'Chèvre Miel',         desc:'Riz · nori · fromage de chèvre · miel d\'acacia',   price:'4.70€' },
+        { id:'M7', name:'Avocat Cheese',       desc:'Riz · nori · avocat · cream cheese · ciboulette',   price:'4.60€' },
+      ]
+    },
+    california: {
+      label: 'California',
+      sub: 'x8 pièces · riz à l\'extérieur · sésame',
+      items: [
+        { id:'C1',  name:'Saumon Avocat',             desc:'Saumon · avocat · sésame blanc',                          price:'6.20€' },
+        { id:'C2',  name:'Saumon Cheese Ciboulette',  desc:'Saumon · cream cheese · ciboulette',                      price:'6.50€' },
+        { id:'C3',  name:'Saumon Snacké Spicy',       desc:'Saumon saisi · sauce spicy · concombre',                  price:'6.80€', badges:['spicy'] },
+        { id:'C4',  name:'Thon Avocat Oignon',        desc:'Thon · avocat · oignon rouge · sésame noir',              price:'6.70€' },
+        { id:'C5',  name:'Thon Cuit Mayo Avocat',     desc:'Thon cuit · mayo · avocat · ciboulette',                  price:'6.50€' },
+        { id:'C6',  name:'Crevette Tempura Spicy',    desc:'Crevette en tempura · concombre · sauce spicy',           price:'7.20€', badges:['spicy'] },
+        { id:'C7',  name:'Poulet Chili Thaï',         desc:'Poulet grillé · salade · sauce chili thaï',               price:'7.00€', badges:['spicy'] },
+        { id:'C8',  name:'Poulet Cheddar Spicy',      desc:'Poulet croustillant · cheddar fondu · sauce spicy',       price:'7.20€', badges:['spicy'] },
+        { id:'C9',  name:'Chèvre Miel Concombre',     desc:'Chèvre frais · miel · concombre · roquette',              price:'6.90€' },
+        { id:'C10', name:'Avocat Cheese Ciboulette',  desc:'Avocat · cream cheese · concombre · ciboulette',          price:'6.40€' },
+        { id:'C11', name:'Foie Gras Figue',           desc:'Foie gras mi-cuit · figue · réduction balsamique',        price:'8.90€', badges:['gold'] },
+      ]
+    },
+    whiterolls: {
+      label: 'Whiterolls',
+      sub: 'x8 pièces · enrobé de riz blanc · sésame',
+      items: [
+        { id:'W1', name:'Saumon Avocat',          desc:'Saumon · avocat · sésame blanc',                        price:'5.80€' },
+        { id:'W2', name:'Saumon Cheese Ciboulette',desc:'Saumon · cream cheese · ciboulette fraîche',           price:'6.20€' },
+        { id:'W3', name:'Saumon Mangue',          desc:'Saumon · mangue · mayo citronnée · sésame',             price:'6.50€' },
+        { id:'W4', name:'Thon Avocat',            desc:'Thon rouge · avocat · sésame noir',                     price:'6.30€' },
+        { id:'W5', name:'Thon Cheese Espelette',  desc:'Thon · cream cheese · piment d\'espelette',             price:'6.70€', badges:['spicy'] },
+        { id:'W6', name:'Crevette Tempura Avocat',desc:'Crevette en tempura · avocat · mayo sriracha',          price:'7.00€' },
+        { id:'W7', name:'Poulet Teriyaki Avocat', desc:'Poulet teriyaki · avocat · sésame · cébette',           price:'6.80€' },
+        { id:'W8', name:'Foie Gras Truffe',       desc:'Foie gras · écrasé de truffe · réduction porto',        price:'8.90€', badges:['gold'] },
+      ]
+    },
+    springrolls: {
+      label: 'Springrolls',
+      sub: 'x8 pièces · enrobé de papier de riz transparent',
+      items: [
+        { id:'SP1', name:'Saumon Avocat Sésame',     desc:'Saumon · avocat · sésame · sauce soja yuzu',           price:'6.70€' },
+        { id:'SP2', name:'Saumon Cream Cheese',      desc:'Saumon · cream cheese · cébette · mayo wasabi',        price:'7.00€' },
+        { id:'SP3', name:'Saumon Tempura Spicy',     desc:'Saumon en tempura léger · sauce spicy maison',         price:'7.30€', badges:['spicy'] },
+        { id:'SP4', name:'Thon Avocat Oignon Rouge', desc:'Thon rouge · avocat · oignon rouge · sésame noir',     price:'7.60€' },
+        { id:'SP5', name:'Crevette Tempura Mayo',    desc:'Crevette tempura · mayo citron · concombre',           price:'7.90€' },
+        { id:'SP6', name:'Foie Gras Figue',          desc:'Foie gras mi-cuit · figue · roquette · truffe',        price:'8.70€', badges:['gold'] },
+      ]
+    },
+    crispy: {
+      label: 'Crispy',
+      sub: 'x8 pièces · frit croustillant panko',
+      items: [
+        { id:'CR1', name:'Saumon Avocat',         desc:'Saumon · avocat · cream cheese · panko croustillant',   price:'7.60€' },
+        { id:'CR2', name:'Saumon Cheese Spicy',   desc:'Saumon · cream cheese · sauce spicy · cébette',        price:'8.20€', badges:['spicy'] },
+        { id:'CR3', name:'Thon Avocat Spicy',     desc:'Thon rouge · avocat · sriracha · sésame',              price:'8.50€', badges:['spicy'] },
+        { id:'CR4', name:'Crevette Tempura Sriracha',desc:'Crevette tempura · mayo sriracha · oignon croustillant',price:'9.00€', badges:['spicy'] },
+        { id:'CR5', name:'Crispy Signature Panda',desc:'Saumon · thon · avocat · cheese · sauce secrète maison',price:'9.90€', badges:['gold','spicy'], sig:true },
+      ]
+    },
+    dragonsrolls: {
+      label: 'Dragonsrolls',
+      sub: 'x8 pièces · rouleau recouvert de tranches',
+      items: [
+        { id:'D1', name:'Dragon Saumon',  desc:'California saumon recouvert de tranches de saumon frais · ponzu', price:'9.90€' },
+        { id:'D2', name:'Dragon Thon',    desc:'California thon recouvert de thon rouge · huile de sésame',      price:'10.20€' },
+        { id:'D3', name:'Dragon Rainbow', desc:'California avocat recouvert de saumon · thon · crevette',        price:'10.50€', badges:['gold'] },
+        { id:'D4', name:'Dragon Supreme', desc:'Crispy recouvert de saumon tataki · sauce ponzu truffe',         price:'10.90€', badges:['gold'], sig:true },
+      ]
+    },
+    signatures: {
+      label: '⭐ Les Signatures',
+      sub: 'x8 pièces · créations exclusives Maki Go · 10.90€',
+      items: [
+        { id:'LS1', name:'Maki Go Original',   desc:'Saumon snacké · avocat · cream cheese · sauce maison · cébette · sésame noir', price:'10.90€', badges:['gold'], sig:true },
+        { id:'LS2', name:'Red Panda Roll',     desc:'Saumon tataki · mangue · avocat · sauce épicée rouge · oignon croustillant',  price:'10.90€', badges:['gold','spicy'], sig:true },
+        { id:'LS3', name:'Black Dragon',       desc:'Thon rouge · avocat · encre de seiche · sauce soja yuzu · sésame blanc',      price:'10.90€', badges:['gold'], sig:true },
+        { id:'LS4', name:'Panda Sunset',       desc:'Saumon cru + tataki · mangue · cream cheese · sauce chili doux',              price:'10.90€', badges:['gold'], sig:true },
+        { id:'LS5', name:'Emperor Roll',       desc:'Homard · avocat · yuzu mayo · tobiko orange · sésame · sauce truffe',         price:'10.90€', badges:['gold'], sig:true },
+      ]
+    },
+    chirachi: {
+      label: 'Chirachi',
+      sub: 'Bol de riz vinaigré garni · servi en boîte',
+      items: [
+        { id:'CH1', name:'Chirachi Saumon',      desc:'Riz vinaigré · saumon frais · avocat · sésame · sauce soja · gingembre',       price:'13.50€' },
+        { id:'CH2', name:'Chirachi Thon',        desc:'Riz vinaigré · thon rouge · radis · edamame · sauce ponzu · wasabi',           price:'14.60€' },
+        { id:'CH3', name:'Chirachi Duo',         desc:'Riz vinaigré · saumon + thon · avocat · edamame · sauce maison',               price:'14.30€' },
+      ]
+    },
+    pokebowl: {
+      label: 'Pokébowl',
+      sub: 'Bol complet riz · salade · garnitures · sauce',
+      items: [
+        { id:'P1', name:'Pokébowl Saumon',  desc:'Riz · saumon · avocat · edamame · radis · sésame · sauce soja citron',         price:'14.50€' },
+        { id:'P2', name:'Pokébowl Thon',    desc:'Riz · thon rouge · mangue · concombre · wakamé · sauce ponzu',                  price:'14.90€' },
+        { id:'P3', name:'Pokébowl Poulet',  desc:'Riz · poulet teriyaki · avocat · chou rouge · sésame · sauce thaï',             price:'14.30€' },
+      ]
+    },
+    donburry: {
+      label: 'Donburry',
+      sub: 'Grand bol de riz japonais garni · sauce chaude',
+      items: [
+        { id:'DO1', name:'Donburry Poulet',          desc:'Riz · poulet croustillant teriyaki · sésame · cébette · sauce miso doux',   price:'13.90€' },
+        { id:'DO2', name:'Donburry Crevette Tempura',desc:'Riz · crevettes en tempura · mayo japonaise · oignon croustillant',        price:'14.90€' },
+        { id:'DO3', name:'Donburry Saumon',          desc:'Riz · saumon saisi · ponzu · avocat · sésame · algues',                    price:'14.30€' },
+      ]
+    },
+    lesbox: {
+      label: '📦 Les Box',
+      sub: 'Idéales pour partager · assortiments complets',
+      items: [
+        { id:'LB1', name:'Nigiri Box',     desc:'10 pcs · assortiment 5 variétés de nigiri',                                      price:'16.90€', badges:['gold'] },
+        { id:'LB2', name:'Maki Box',       desc:'18 pcs · 3 variétés de maki au choix',                                          price:'13.50€' },
+        { id:'LB3', name:'Cali Box',       desc:'24 pcs · 3 variétés de california au choix',                                    price:'17.90€', badges:['gold'] },
+        { id:'LB4', name:'Salmon Box',     desc:'32 pcs · saumon décliné en 4 préparations',                                     price:'35.90€', badges:['gold'] },
+        { id:'LB5', name:'Big Panda Box',  desc:'78 pcs · la box signature Maki Go · nigiri + maki + cali + signatures',         price:'59.90€', badges:['gold'], sig:true },
+      ]
+    },
+    dessert: {
+      label: 'Dessert',
+      sub: 'Pour finir en beauté',
+      items: [
+        { id:'DE1', name:'Crispy Maki Bueno',  desc:'x4 pcs · maki croustillant · pralinoise Bueno · sauce chocolat',  price:'5.20€', badges:['new'] },
+        { id:'DE2', name:'Mochi',              desc:'x2 pcs · boulettes de riz gluant · glace japonaise',               price:'5.20€' },
+        { id:'DE3', name:'Gyoza Pommes',       desc:'x4 pcs · gyoza sucrés fourrés compote de pommes cannelle',        price:'4.20€', badges:['new'] },
+      ]
+    },
+    boisson: {
+      label: 'Boisson',
+      sub: 'Boissons froides',
+      items: [
+        { id:'B1', name:'Boissons', desc:'Coca · Fuze Tea · Oasis · Perrier · Eau minérale · en canette ou bouteille', price:'1.90€' },
+      ]
+    },
+    entree: {
+      label: 'Entrée',
+      sub: 'Accompagnements et salades',
+      items: [
+        { id:'E1', name:'Riz vinaigré',    desc:'Portion de riz japonais vinaigré nature',                                price:'2.70€' },
+        { id:'E2', name:'Riz Ponzu',       desc:'Riz vinaigré · sauce ponzu yuzu · sésame · cébette',                    price:'3.10€' },
+        { id:'E3', name:'Salade de chou',  desc:'Chou chinois · carottes · sauce sésame · soja · gingembre',             price:'3.80€' },
+        { id:'E4', name:'Salade Wakamé',   desc:'Algues wakamé marinées · sésame · sauce soja citron',                   price:'4.20€' },
+        { id:'E5', name:'Edamame',         desc:'Fèves de soja à la fleur de sel · citron vert',                         price:'3.60€' },
+      ]
+    },
+    friture: {
+      label: 'Friture',
+      sub: 'Bouchées croustillantes à partager',
+      items: [
+        { id:'F1', name:'Gyoza Saumon',           desc:'x4 pcs · raviolis japonais · saumon · cébette · sauce ponzu',  price:'4.80€' },
+        { id:'F2', name:'Gyoza Poulet',            desc:'x4 pcs · raviolis japonais · poulet · gingembre · citronnelle', price:'4.80€' },
+        { id:'F3', name:'Gyoza Légumes',           desc:'x4 pcs · raviolis japonais · légumes · tofu · soja',           price:'5.00€' },
+        { id:'F4', name:'Nems Crevette',           desc:'x4 pcs · rouleaux croustillants · crevette · vermicelle',      price:'5.20€' },
+        { id:'F5', name:'Nems Canard',             desc:'x4 pcs · rouleaux croustillants · canard confit · champignons',price:'5.50€' },
+        { id:'F6', name:'Tempura Crevette',        desc:'x6 pcs · crevettes en beignet léger · sauce tentsuyu',         price:'6.00€' },
+        { id:'F7', name:'Pastilla Poulet',         desc:'x2 pcs · brick croustillante · poulet · amandes · cannelle',   price:'6.20€' },
+        { id:'F8', name:'Ailes de Poulet',         desc:'x6 pcs · marinées sauce teriyaki · sésame · cébette',          price:'6.50€' },
+        { id:'F9', name:'Plateau Friture Mixte',   desc:'Assortiment maison · gyoza + nems + tempura',                  price:'6.90€', badges:['gold'] },
+      ]
+    },
+  };
+
+  const BOXES = [
+    {
+      id: 'LB1', name: 'Nigiri Box', pcs: '10 pièces',
+      icon: '🍱',
+      contents: '5 variétés de nigiri\nSaumon · Thon · Crevette · Saumon tataki · Thon cheese',
+      price: '16.90€'
+    },
+    {
+      id: 'LB2', name: 'Maki Box', pcs: '18 pièces',
+      icon: '🥢',
+      contents: '3 variétés de maki au choix\nSaumon · Thon · California · et plus…',
+      price: '13.50€'
+    },
+    {
+      id: 'LB3', name: 'Cali Box', pcs: '24 pièces',
+      icon: '🎌',
+      contents: '3 variétés de california\nau choix parmi toute notre sélection',
+      price: '17.90€'
+    },
+    {
+      id: 'LB4', name: 'Salmon Box', pcs: '32 pièces',
+      icon: '🐟',
+      contents: 'Saumon décliné en 4 façons\nNigiri · Maki · California · Tataki',
+      price: '35.90€'
+    },
+    {
+      id: 'LB5', name: 'Big Panda Box', pcs: '78 pièces', bs: true,
+      icon: '🐼',
+      contents: 'La box signature Maki Go\nNigiri · Maki · California · Crispy · Signatures · Sashimi',
+      price: '59.90€'
+    },
+  ];
+
+  /* ─── BUILD MENU PANELS ─── */
+  function buildBadge(b) {
+    if (b === 'gold')  return '<span class="mc-badge gold">⭐ Incontournable</span>';
+    if (b === 'spicy') return '<span class="mc-badge spicy">🌶 Spicy</span>';
+    if (b === 'new')   return '<span class="mc-badge new">✨ Nouveau</span>';
+    return '';
+  }
+  function buildCard(item) {
+    const sig = item.sig ? ' sig' : '';
+    const badges = (item.badges||[]).map(buildBadge).join('');
+    const price2 = item.price2 ? `<span class="mc-price2">${item.price2}</span>` : '';
+    return `<div class="menu-card${sig}">
+      <div class="mc-left">
+        <div class="mc-id">${item.id}</div>
+        <div class="mc-name">${item.name}</div>
+        <div class="mc-desc">${item.desc}</div>
+        ${badges ? `<div class="mc-badges">${badges}</div>` : ''}
+      </div>
+      <div class="mc-right">
+        <div class="mc-price">${item.price}</div>${price2}
+      </div>
+    </div>`;
+  }
+  function buildPanel(key, data, isFirst) {
+    const cards = data.items.map(buildCard).join('');
+    return `<div class="menu-panel${isFirst?' active':''}" id="panel-${key}">
+      <p style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.2rem;letter-spacing:.5px">${data.sub}</p>
+      <div class="menu-grid">${cards}</div>
+    </div>`;
+  }
+
+  const panelContainer = document.getElementById('menu-panels');
+  Object.entries(MENU).forEach(([key, data], i) => {
+    panelContainer.innerHTML += buildPanel(key, data, i === 0);
+  });
+
+  /* ─── BUILD BOX CARDS ─── */
+  const boxGrid = document.getElementById('boxGrid');
+  BOXES.forEach(box => {
+    const bsCls = box.bs ? ' bs' : '';
+    const bsBadge = box.bs ? '<span class="bs-badge">🏆 Best Seller</span>' : '';
+    boxGrid.innerHTML += `<div class="box-card${bsCls}">
+      ${bsBadge}
+      <div class="box-icon">${box.icon}</div>
+      <div class="box-name">${box.name}</div>
+      <div class="box-pcs">${box.pcs}</div>
+      <div class="box-contents">${box.contents.replace(/\n/g,'<br>')}</div>
+      <div class="box-price">${box.price}</div>
+    </div>`;
+  });
+
+  /* ─── GSAP SETUP ─── */
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero split text */
+  const heroTitleEl = document.getElementById('heroTitle');
+  const rawText = heroTitleEl.textContent.trim();
+  heroTitleEl.innerHTML = rawText.split('').map(c =>
+    `<span class="char">${c === ' ' ? ' ' : c}</span>`
+  ).join('');
+  const chars = heroTitleEl.querySelectorAll('.char');
+
+  /* Set initial states */
+  gsap.set('#heroBadge',   { y: -25, opacity: 0 });
+  gsap.set('#heroTagline', { y: 20,  opacity: 0 });
+  gsap.set('#heroSub',     { y: 20,  opacity: 0 });
+  gsap.set('#heroCtas',    { y: 20,  opacity: 0 });
+  gsap.set('#heroPanda',   { x: 80,  opacity: 0 });
+  gsap.set('#scroll-ind',  { opacity: 0 });
+  gsap.set(chars,          { y: 80, opacity: 0, rotationX: -90 });
+
+  /* Hero timeline */
+  const tl = gsap.timeline({ delay: .25 });
+  tl.to(chars, {
+      duration: 1.0, y: 0, opacity: 1, rotationX: 0,
+      ease: 'elastic.out(1, 0.5)', stagger: .05
+    })
+    .to('#heroBadge',   { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, '-=.4')
+    .to('#heroTagline', { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, '-=.4')
+    .to('#heroSub',     { opacity: 1, y: 0, duration: .55, ease: 'power2.out' }, '-=.38')
+    .to('#heroCtas',    { opacity: 1, y: 0, duration: .5,  ease: 'power2.out' }, '-=.3')
+    .to('#heroPanda',   { opacity: 1, x: 0, duration: .9,  ease: 'elastic.out(1,.5)' }, '-=.5')
+    .to('#scroll-ind',  { opacity: 1,       duration: .4 }, '-=.2');
+
+  /* Hero parallax */
+  gsap.to('.hero-bg', {
+    yPercent: -28,
+    ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  ScrollTrigger.create({
+    start: '80px top',
+    onEnter:     () => navbar.classList.add('scrolled'),
+    onLeaveBack: () => navbar.classList.remove('scrolled'),
+  });
+
+  /* Livraison cards */
+  gsap.to('.lv-card', {
+    opacity: 1, y: 0, duration: .65, stagger: .12, ease: 'power2.out',
+    scrollTrigger: { trigger: '#livraison', start: 'top 75%' }
+  });
+  gsap.to('.counter-item', {
+    opacity: 1, y: 0, duration: .5, stagger: .1, ease: 'power2.out',
+    scrollTrigger: { trigger: '.counters', start: 'top 80%' }
+  });
+
+  /* Box section */
+  gsap.to('.box-card', {
+    opacity: 1, y: 0, duration: .65, stagger: .1, ease: 'power2.out',
+    scrollTrigger: { trigger: '#box-section', start: 'top 75%' }
+  });
+
+  /* Commander section */
+  const cmdTrigger = ScrollTrigger.create({
+    trigger: '#commander', start: 'top 72%',
+    once: true,
+    onEnter: () => {
+      gsap.set(['.cmd-label','.cmd-title','.cmd-sub','.cmd-cta-wrap','.social-links'], { y: 20, opacity: 0 });
+      const c = gsap.timeline();
+      c.to('.cmd-label',    { opacity:1, y:0, duration:.5, ease:'power2.out', delay:.1 })
+       .to('.cmd-title',    { opacity:1, y:0, duration:.5, ease:'power2.out' }, '-=.3')
+       .to('.cmd-sub',      { opacity:1, y:0, duration:.5, ease:'power2.out' }, '-=.3');
+
+      /* Phone number digit-by-digit */
+      const phoneEl = document.getElementById('phoneDisplay');
+      const phoneStr = '09.77.68.81.42';
+      phoneEl.style.opacity = '0';
+      gsap.to(phoneEl, { opacity: 1, duration: .3, delay: .7 });
+      let idx = 0;
+      const typePhone = setInterval(() => {
+        if (idx < phoneStr.length) { phoneEl.textContent += phoneStr[idx++]; }
+        else clearInterval(typePhone);
+      }, 95);
+
+      c.to('.cmd-cta-wrap', { opacity:1, y:0, duration:.5, ease:'power2.out', delay:.5 }, '<')
+       .to('.social-links', { opacity:1, y:0, duration:.5, ease:'power2.out' }, '-=.3');
+    }
+  });
+
+  /* Zone communes */
+  gsap.to('.comm-card', {
+    opacity: 1, scale: 1, duration: .5, stagger: .07, ease: 'back.out(1.4)',
+    scrollTrigger: { trigger: '#zone', start: 'top 75%' }
+  });
+
+  /* Avis cards + stars */
+  ScrollTrigger.create({
+    trigger: '#avis', start: 'top 75%', once: true,
+    onEnter: () => {
+      gsap.to('.avis-card', { opacity:1, y:0, duration:.6, stagger:.15, ease:'power2.out' });
+      setTimeout(() => {
+        document.querySelectorAll('.star').forEach((s, i) => {
+          setTimeout(() => s.classList.add('on'), i * 80 + 300);
+        });
+      }, 400);
+    }
+  });
+
+  /* ─── MENU TABS ─── */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      const current = document.querySelector('.menu-panel.active');
+      const next    = document.getElementById('panel-' + target);
+      if (current === next) return;
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      gsap.to(current, {
+        opacity: 0, y: -10, duration: .2,
+        onComplete: () => {
+          current.classList.remove('active');
+          next.classList.add('active');
+          gsap.fromTo(next,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }
+          );
+          gsap.fromTo(next.querySelectorAll('.menu-card'),
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: .35, stagger: .025, ease: 'power2.out' }
+          );
+        }
+      });
+
+      /* Scroll tab into view */
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  });
+</script>
+</body>
+</html>
